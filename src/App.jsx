@@ -100,6 +100,16 @@ const DigitalSecretaryApp = () => {
                   </span>
                 )}
               </button>
+<button
+                onClick={() => setActiveTab('calendar')}
+                className={`px-4 py-2 rounded-lg font-medium transition-colors relative ${
+                  activeTab === 'calendar'
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                カレンダー
+              </button>
             </div>
           </div>
         </div>
@@ -190,6 +200,50 @@ const DigitalSecretaryApp = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        )}
+{activeTab === 'calendar' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-800">カレンダー</h2>
+              <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 px-3 py-1 bg-gray-100 rounded-lg">
+                  <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                  <span className="text-sm text-gray-600">Google Calendar連携済み</span>
+                </div>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center">
+                  <Plus size={16} className="mr-2" />
+                  予定追加
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-sm border p-6">
+              <h3 className="text-lg font-semibold mb-4">今日の予定</h3>
+              <div className="space-y-3">
+                <div className="flex items-center p-3 border rounded-lg">
+                  <div className="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
+                  <div>
+                    <p className="font-medium">チーム会議</p>
+                    <p className="text-sm text-gray-500">10:00 - 11:00</p>
+                  </div>
+                </div>
+                <div className="flex items-center p-3 border rounded-lg">
+                  <div className="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                  <div>
+                    <p className="font-medium">クライアント訪問</p>
+                    <p className="text-sm text-gray-500">14:00 - 16:00</p>
+                  </div>
+                </div>
+                <div className="flex items-center p-3 border rounded-lg">
+                  <div className="w-3 h-3 bg-purple-500 rounded-full mr-3"></div>
+                  <div>
+                    <p className="font-medium">企画書締切</p>
+                    <p className="text-sm text-gray-500">17:00</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
